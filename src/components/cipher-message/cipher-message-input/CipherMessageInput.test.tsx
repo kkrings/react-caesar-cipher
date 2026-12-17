@@ -1,29 +1,36 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CipherMessageInput } from './CipherMessageInput';
-import { CipherService } from '../../../services/CipherService';
-import { CipherDirection } from '../../../types/CipherDirection';
+import type { CipherDirection } from '../../../types/CipherDirection';
 
-test('encrypt message', async () => {
+const shift = 3;
+const alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const shiftedAlphabet = 'defghijklmnopqrstuvwxyzabcDEFGHIJKLMNOPQRSTUVWXYZABC';
+
+test('encrypt alphabet', async () => {
   const user = userEvent.setup();
-  const shift = 1;
-  const direction = CipherDirection.encrypt;
+  const direction: CipherDirection = 'encrypt';
   render(<CipherMessageInput shift={shift} direction={direction} />);
-  const message = 'some secret message';
-  await user.type(screen.getByLabelText('Geheime Nachricht'), message);
+  await user.type(screen.getByLabelText('Geheime Nachricht'), alphabet);
   const textField = screen.getByLabelText('Verschlüsselte Nachricht');
-  const encryptedMessage = new CipherService(shift).transformMessage(message);
-  expect(textField).toHaveValue(encryptedMessage);
+  expect(textField).toHaveValue(shiftedAlphabet);
 });
 
-test('decrypt message', async () => {
+test('decrypt alphabet', async () => {
   const user = userEvent.setup();
-  const shift = 1;
-  const direction = CipherDirection.decrypt;
+  const direction: CipherDirection = 'decrypt';
   render(<CipherMessageInput shift={shift} direction={direction} />);
-  const message = 'some secret message';
-  await user.type(screen.getByLabelText('Geheime Nachricht'), message);
+  await user.type(screen.getByLabelText('Geheime Nachricht'), shiftedAlphabet);
   const textField = screen.getByLabelText('Entschlüsselte Nachricht');
-  const decryptedMessage = new CipherService(-shift).transformMessage(message);
-  expect(textField).toHaveValue(decryptedMessage);
+  expect(textField).toHaveValue(alphabet);
+});
+
+test('non-latin letters', async () => {
+  const user = userEvent.setup();
+  const direction: CipherDirection = 'decrypt';
+  render(<CipherMessageInput shift={shift} direction={direction} />);
+  const otherLetters = 'äöüßÄÖÜ ,.;:!?';
+  await user.type(screen.getByLabelText('Geheime Nachricht'), otherLetters);
+  const textField = screen.getByLabelText('Entschlüsselte Nachricht');
+  expect(textField).toHaveValue(otherLetters);
 });

@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
-import { numLatinLetters } from './services/CipherService';
+import { NUM_LATIN_LETTERS } from './utils/constants';
 
 const message = 'ABC';
-const angleDeg = 360 / numLatinLetters;
+const angleDeg = 360 / NUM_LATIN_LETTERS;
 const shift = 1;
 
 async function rotateCipherDiskCounterClockwise(): Promise<void> {
@@ -68,7 +68,7 @@ test('rotate cipher disk clockwise: disk rotation', async () => {
 test('rotate cipher disk clockwise: number of shifts', async () => {
   await rotateCipherDiskClockwise();
   const element = screen.getByTestId('shift');
-  const textContent = `Anzahl Verschiebungen: ${numLatinLetters - shift}`;
+  const textContent = `Anzahl Verschiebungen: ${NUM_LATIN_LETTERS - shift}`;
   expect(element).toHaveTextContent(textContent);
 });
 

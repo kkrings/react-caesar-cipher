@@ -1,8 +1,7 @@
-import * as React from 'react';
 import { Box, TextField } from '@mui/material';
-import { CipherDirection } from '../../../types/CipherDirection';
-import { CipherService } from '../../../services/CipherService';
+import type { CipherDirection } from '../../../types/CipherDirection';
 import styles from './CipherMessageInput.module.css';
+import { useCipherMessageInput } from './useCipherMessageInput';
 
 type CipherMessageInputProps = {
   shift: number;
@@ -10,25 +9,22 @@ type CipherMessageInputProps = {
 };
 
 export function CipherMessageInput(props: CipherMessageInputProps) {
-  const [message, setMessage] = React.useState('');
-
-  const encrypt = props.direction === CipherDirection.encrypt;
-
-  const cipherService = new CipherService(encrypt ? props.shift : -props.shift);
+  const { message, handleMessageChange, encrypt, transformedMessage } =
+    useCipherMessageInput(props);
 
   return (
     <Box
       role="tabpanel"
       id={`${encrypt ? 'encrypt' : 'decrypt'}-tabpanel`}
       aria-labelledby={`${encrypt ? 'encrypt' : 'decrypt'}-tab`}
-      padding="1rem 0"
+      sx={{ padding: '1rem 0' }}
     >
-      <Box margin="1rem 0">
+      <Box sx={{ margin: '1rem 0' }}>
         <TextField
           id="message"
           className={styles.cipherMessageInput}
           value={message}
-          onChange={(event) => setMessage(event.target.value)}
+          onChange={(event) => handleMessageChange(event.target.value)}
           label="Geheime Nachricht"
           placeholder="Hier kannst du deine geheime Nachricht eingeben."
           variant="outlined"
@@ -36,11 +32,11 @@ export function CipherMessageInput(props: CipherMessageInputProps) {
           multiline
         />
       </Box>
-      <Box margin="1rem 0">
+      <Box sx={{ margin: '1rem 0' }}>
         <TextField
           id="transformed-message"
           className={styles.cipherMessageInput}
-          value={cipherService.transformMessage(message)}
+          value={transformedMessage}
           variant="outlined"
           label={
             encrypt ? 'Verschlüsselte Nachricht' : 'Entschlüsselte Nachricht'

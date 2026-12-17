@@ -9,7 +9,7 @@ type CipherControlProps = {
 
 export function CipherControl(props: CipherControlProps) {
   return (
-    <Box textAlign="center">
+    <Box sx={{ textAlign: 'center' }}>
       <IconButton
         onClick={props.onClockwiseRotation}
         aria-label="Im Uhrzeigersinn"

@@ -9,7 +9,7 @@ type CipherAppBarInfoMenuProps = {
 export function CipherAppBarInfoMenu(props: CipherAppBarInfoMenuProps) {
   return (
     <Paper className={styles.infoMenu}>
-      <Box textAlign="right">
+      <Box sx={{ textAlign: 'right' }}>
         <IconButton
           role="close"
           onClick={props.onCloseButtonClick}
@@ -19,12 +19,12 @@ export function CipherAppBarInfoMenu(props: CipherAppBarInfoMenuProps) {
         </IconButton>
       </Box>
       <Typography variant="h6">Datenschutzerklärung</Typography>
-      <Typography variant="body2" paragraph={true}>
+      <Typography variant="body2" sx={{ marginBottom: '16px' }}>
         Diese Applikation speichert keinerlei persönliche Daten. Es werden weder
         Cookies noch Tools wie Google Analytics verwendet.
       </Typography>
       <Typography variant="h6">Lizenz</Typography>
-      <Typography variant="body2" paragraph={true}>
+      <Typography variant="body2" sx={{ marginBottom: '16px' }}>
         Soweit gesetzlich möglich, hat Kai Krings auf alle Urheber- und
         verwandte Schutzrechte für diese Applikation verzichtet.
       </Typography>

@@ -1,4 +1,1 @@
-export enum CipherDirection {
-  encrypt,
-  decrypt,
-}
+export type CipherDirection = 'encrypt' | 'decrypt';

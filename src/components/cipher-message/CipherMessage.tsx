@@ -2,16 +2,18 @@ import * as React from 'react';
 import { Tab, Tabs } from '@mui/material';
 import { Lock, LockOpen } from '@mui/icons-material';
 import { CipherMessageInput } from './cipher-message-input/CipherMessageInput';
-import { CipherDirection } from '../../types/CipherDirection';
+import type { CipherDirection } from '../../types/CipherDirection';
 
 type CipherMessageProps = {
   shift: number;
 };
 
 export function CipherMessage(props: CipherMessageProps) {
-  const [cipherDirection, setCipherDirection] = React.useState(
-    CipherDirection.encrypt,
-  );
+  const [cipherDirection, setCipherDirection] =
+    React.useState<CipherDirection>('encrypt');
+
+  const encrypt: CipherDirection = 'encrypt';
+  const decrypt: CipherDirection = 'decrypt';
 
   return (
     <>
@@ -27,14 +29,14 @@ export function CipherMessage(props: CipherMessageProps) {
           aria-controls="encrypt-tabpanel"
           icon={<Lock />}
           label="Verschlüsseln"
-          value={CipherDirection.encrypt}
+          value={encrypt}
         />
         <Tab
           id="decrypt-tab"
           aria-controls="decrypt-tabpanel"
           icon={<LockOpen />}
           label="Entschlüsseln"
-          value={CipherDirection.decrypt}
+          value={decrypt}
         />
       </Tabs>
       <CipherMessageInput shift={props.shift} direction={cipherDirection} />

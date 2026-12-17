@@ -1,34 +1,30 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { CipherMessage } from './CipherMessage';
-import { CipherService } from '../../services/CipherService';
 
-test('encrypt message', async () => {
+const shift = 3;
+const alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const shiftedAlphabet = 'defghijklmnopqrstuvwxyzabcDEFGHIJKLMNOPQRSTUVWXYZABC';
+
+test('encrypt alphabet', async () => {
   const user = userEvent.setup();
-  const shift = 1;
   render(<CipherMessage shift={shift} />);
-  const message = 'some secret message';
-  await user.type(screen.getByLabelText('Geheime Nachricht'), message);
+  await user.type(screen.getByLabelText('Geheime Nachricht'), alphabet);
   await user.click(screen.getByText('Verschlüsseln'));
-  const encryptedMessage = new CipherService(shift).transformMessage(message);
   const textField = screen.getByLabelText('Verschlüsselte Nachricht');
-  expect(textField).toHaveValue(encryptedMessage);
+  expect(textField).toHaveValue(shiftedAlphabet);
 });
 
-test('decrypt message', async () => {
+test('decrypt alphabet', async () => {
   const user = userEvent.setup();
-  const shift = 1;
   render(<CipherMessage shift={shift} />);
-  const message = 'some secret message';
-  await user.type(screen.getByLabelText('Geheime Nachricht'), message);
+  await user.type(screen.getByLabelText('Geheime Nachricht'), shiftedAlphabet);
   await user.click(screen.getByText('Entschlüsseln'));
-  const decryptedMessage = new CipherService(-shift).transformMessage(message);
   const textField = screen.getByLabelText('Entschlüsselte Nachricht');
-  expect(textField).toHaveValue(decryptedMessage);
+  expect(textField).toHaveValue(alphabet);
 });
 
 test('render shift', () => {
-  const shift = 1;
   render(<CipherMessage shift={shift} />);
   const textContent = `Anzahl Verschiebungen: ${shift}`;
   expect(screen.getByTestId('shift')).toHaveTextContent(textContent);

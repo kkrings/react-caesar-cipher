@@ -1,14 +1,14 @@
-/// <reference types="vitest" />
+/// <reference types="vitest/config" />
 
+import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
 
 export default defineConfig({
   base: '/react-caesar-cipher/',
   plugins: [react()],
   test: {
-    environment: 'jsdom',
     css: true,
+    environment: 'jsdom',
     globals: true,
     setupFiles: ['src/setupTests.ts'],
   },
